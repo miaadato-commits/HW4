@@ -1,30 +1,52 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 
 
 public class StarfleetManager {
 
-	/**
-	 * Returns a list containing string representation of all fleet ships, sorted in descending order by
-	 * fire power, and then in descending order by commission year, and finally in ascending order by
-	 * name
-	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+		List<Spaceship> ships = new ArrayList<>(fleet);
+		Collections.sort(ships, new Comparator<Spaceship>() {
+			@Override
+			public int compare(Spaceship ship1, Spaceship ship2) {
+				// The order of the arguments is reversed where the order is descending
+				int result = Integer.compare(ship2.getFirePower(), ship1.getFirePower());
+				if (result == 0) {
+					result = Integer.compare(ship2.getCommissionYear(), ship1.getCommissionYear());
+				}
+				if (result == 0) {
+					result = ship1.getName().compareTo(ship2.getName());
+				}
+				return result;
+			}
+		});
+
+		List<String> descriptions = new ArrayList<>();
+		for (Spaceship ship : ships) {
+			descriptions.add(ship.toString());
+		}
+		return descriptions;
 	}
 
 	/**
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
+		Map<String, Integer> instancesPerClass = new TreeMap<>();
+		for (Spaceship ship : fleet) {
+			String className = ship.getClass().getSimpleName();
+			instancesPerClass.put(className, instancesPerClass.getOrDefault(className, 0) + 1);
+		}
+		return instancesPerClass;
 
 	}
 
