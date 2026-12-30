@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 
 
 public class StarfleetManager {
@@ -68,8 +69,15 @@ public class StarfleetManager {
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
+		Set<String> weaponNames = new TreeSet<>();
+		for (Spaceship ship : fleet) {
+			if (ship instanceof myAbstractBattleship) {
+				for (Weapon weapon : ((myAbstractBattleship) ship).getWeapon()) {
+					weaponNames.add(weapon.getName());
+				}
+			}
+		}
+		return weaponNames;
 
 	}
 
