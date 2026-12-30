@@ -40,4 +40,9 @@ public abstract class myAbstractBattleship extends myAbstractSpaceship {
 	protected int getEnginesCost(int costPerSpeedUnit) {
 		return (int) (costPerSpeedUnit * getMaximalSpeed());
 	}
+
+	@Override
+	public String toString() {
+		return super.toString() + "\n\tWeaponArray=" + weapons;
+	}
 }

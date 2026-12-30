@@ -42,4 +42,33 @@ public abstract class myAbstractSpaceship implements Spaceship {
 	public int getFirePower() {
 		return BUILT_IN_FIRE_POWER;
 	}
+
+	// Two ships are equal if and only if they have the same name
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if (!(obj instanceof Spaceship)) {
+			return false;
+		}
+		Spaceship other = (Spaceship) obj;
+		return name.equals(other.getName());
+	}
+
+	@Override
+	public int hashCode() {
+		return name.hashCode();
+	}
+
+	@Override
+	public String toString() {
+		return getClass().getSimpleName()
+				+ "\n\tName=" + name
+				+ "\n\tCommissionYear=" + commissionYear
+				+ "\n\tMaximalSpeed=" + maximalSpeed
+				+ "\n\tFirePower=" + getFirePower()
+				+ "\n\tCrewMembers=" + crewMembers.size()
+				+ "\n\tAnnualMaintenanceCost=" + getAnnualMaintenanceCost();
+	}
 }
