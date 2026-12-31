@@ -2,6 +2,7 @@ package il.ac.tau.cs.software1.starfleet.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntConsumer;
 
 /*
  * The fleet of Starfleet Command: the ships that are in service right now.
@@ -15,7 +16,7 @@ public class Fleet {
 	// The ships of the fleet, in the order in which they were added
 	private List<Spaceship> ships = new ArrayList<>();
 
-	// TODO (Question 11): add a private field that holds the listeners of this fleet
+	private final List<FleetListener> listeners = new ArrayList<>();
 
 	// Adds the given ship to the fleet, unless the fleet already has a ship that is equal to it.
 	// Returns true if the ship was added.
@@ -44,11 +45,13 @@ public class Fleet {
 
 	// Adds a listener: from now on, it is called after every change of the fleet
 	public void addListener(FleetListener listener) {
-		// TODO (Question 11): implement
+		this.listeners.add(listener);
 	}
 
 	// Calls all the listeners of the fleet, in the order in which they were added
 	private void notifyListeners() {
-		// TODO (Question 11): implement
+		for (FleetListener fleetListener : this.listeners) {
+			fleetListener.fleetChanged();
+		}
 	}
 }
